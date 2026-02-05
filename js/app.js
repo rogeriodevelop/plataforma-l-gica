@@ -105,7 +105,19 @@ function openLesson(moduleId, lessonId) {
     document.getElementById('breadcrumb-lesson').textContent = lesson.title;
 
     // Update lesson content
-    document.getElementById('lesson-content-area').innerHTML = lesson.content;
+    const contentArea = document.getElementById('lesson-content-area');
+    contentArea.innerHTML = lesson.content;
+
+    // Execute scripts in content
+    const scripts = contentArea.getElementsByTagName('script');
+    Array.from(scripts).forEach(script => {
+        const newScript = document.createElement('script');
+        Array.from(script.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+        newScript.textContent = script.textContent;
+        document.body.appendChild(newScript);
+        // Optional: remove after execution to keep DOM clean-ish, though functions remain
+        // document.body.removeChild(newScript); 
+    });
 
     // Render sidebar content (lesson list)
     const sidebar = document.getElementById('lesson-sidebar');
