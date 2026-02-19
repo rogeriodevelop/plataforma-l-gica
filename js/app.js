@@ -378,11 +378,81 @@ function checkExercise1() {
     }
 }
 
-// Lab 1 Drag and Drop (Simple implementation for demo)
+// Lab 1 - Sistema de Reordenação Interativa
+let selectedItem = null;
+
 function moveItem(el) {
-    const container = document.getElementById('lab1-container');
-    // Simple rotation for click interaction
-    container.appendChild(el);
+    // Se nenhum item selecionado, selecionar este
+    if (!selectedItem) {
+        // Remover seleção anterior
+        document.querySelectorAll('.draggable-item').forEach(item => {
+            item.classList.remove('ring-2', 'ring-primary', 'bg-primary/20');
+        });
+
+        // Remover botões anteriores
+        hideMoveButtons();
+
+        // Selecionar este item
+        selectedItem = el;
+        el.classList.add('ring-2', 'ring-primary', 'bg-primary/20');
+
+        // Mostrar botões de movimento
+        showMoveButtons(el);
+    } else {
+        // Se outro item já selecionado, trocar posições
+        if (selectedItem !== el) {
+            swapElements(selectedItem, el);
+        }
+
+        // Desselecionar
+        selectedItem.classList.remove('ring-2', 'ring-primary', 'bg-primary/20');
+        hideMoveButtons();
+        selectedItem = null;
+    }
+}
+
+function swapElements(el1, el2) {
+    const parent = el1.parentNode;
+    const next1 = el1.nextSibling === el2 ? el1 : el1.nextSibling;
+    el2.parentNode.insertBefore(el1, el2);
+    parent.insertBefore(el2, next1);
+}
+
+function moveUp(el) {
+    const prev = el.previousElementSibling;
+    if (prev) {
+        el.parentNode.insertBefore(el, prev);
+    }
+}
+
+function moveDown(el) {
+    const next = el.nextElementSibling;
+    if (next) {
+        el.parentNode.insertBefore(next, el);
+    }
+}
+
+function showMoveButtons(el) {
+    // Adicionar botões de seta temporariamente
+    if (!el.querySelector('.move-buttons')) {
+        const buttons = document.createElement('div');
+        buttons.className = 'move-buttons inline-flex gap-1 ml-auto';
+        buttons.innerHTML = `
+            <button onclick="event.stopPropagation(); moveUp(this.closest('.draggable-item'))" 
+                    class="px-2 py-1 bg-primary/30 rounded hover:bg-primary/50 text-xs transition">
+                <i class="fas fa-arrow-up"></i>
+            </button>
+            <button onclick="event.stopPropagation(); moveDown(this.closest('.draggable-item'))" 
+                    class="px-2 py-1 bg-primary/30 rounded hover:bg-primary/50 text-xs transition">
+                <i class="fas fa-arrow-down"></i>
+            </button>
+        `;
+        el.appendChild(buttons);
+    }
+}
+
+function hideMoveButtons() {
+    document.querySelectorAll('.move-buttons').forEach(btn => btn.remove());
 }
 
 function checkLab1() {
