@@ -6453,7 +6453,7 @@ courseData.modules.push({
                             <div class="bg-red-500/10 border border-red-500/30 p-4 rounded shadow">
                                 <h3 class="font-bold text-red-400 mb-2"><i class="fas fa-biohazard mr-1"></i>A Lógica Destruidora do "Gargalo Sortudo"</h3>
                                 <p class="text-xs text-gray-400">
-                                    Para um script preguiçoso atirando aleatoriamente num tabuleiro `while(Vetor== Vazio) => Role o Num`, o final do jogo com apenas uma casinha virgem restante dá à IA a chance desesperadora de 1 em 9 de sortear o bloco certo. Ele repetirá esse erro dentro do microprocessador infinitas vezes tentando achar uma combinação vaga. A aba do Chrome vai congelar ou consumir 100% de CPU aquecendo os coolers de laptops velhos se nunca der a maldita "sorte" na Randomização.
+                                    Para um script preguiçoso atirando aleatoriamente num tabuleiro <code class="text-pink-400 bg-black/50 px-1 text-xs">while(Vetor== Vazio) =&gt; Role o Num</code>, o final do jogo com apenas uma casinha virgem restante dá à IA a chance desesperadora de 1 em 9 de sortear o bloco certo. Ele repetirá esse erro dentro do microprocessador infinitas vezes tentando achar uma combinação vaga. A aba do Chrome vai congelar ou consumir 100% de CPU aquecendo os coolers de laptops velhos se nunca der a maldita "sorte" na Randomização.
                                 </p>
                             </div>
                             <div class="bg-blue-500/10 border border-blue-500/30 p-4 rounded shadow">
@@ -6492,12 +6492,12 @@ courseData.modules.push({
                 </div>
             `
         },
-{
-    id: 705,
-        title: "Aula 35: Laboratório Final (Jogo Completo)",
+        {
+            id: 705,
+            title: "Aula 35: Laboratório Final (Jogo Completo)",
             duration: "60 min",
-                objectives: ["Integração Total", "Polimento de UI", "Reset", "Implantar"],
-                    content: `
+            objectives: ["Integração Total", "Polimento de UI", "Reset", "Implantar"],
+            content: `
                 <div class="space-y-6">
                     <h2 class="text-3xl font-bold">O Ciclo de Vida do Engine (Padrão Game Loop)</h2>
                     <div class="glass p-6 mb-6">
@@ -6611,7 +6611,7 @@ courseData.modules.push({
                     setTimeout(initTTT, 100);
                 </script>
             `
-}
+        }
     ]
 });
 
@@ -6992,7 +6992,7 @@ courseData.modules.push({
                         <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
                             <div class="bg-black/30 p-3 rounded border border-white/5 border-t-2 border-t-green-400">
                                 <strong class="text-green-400 font-bold block mb-1 text-sm"><i class="fas fa-fighter-jet mr-1"></i>O(1) - Magia Constante</strong>
-                                Indiferente à massa N. Pegar valor exato de Índice `X[3]` em Arrays. Latência plana. Atingir O(1) com Dicionários Hash é o orgasmo arquitetural da latência Zero.
+                                Indiferente à massa N. Pegar valor exato de Índice <code class="text-green-300 bg-black/50 px-1 text-xs">X[3]</code> em Arrays. Latência plana. Atingir O(1) com Dicionários Hash é o orgasmo arquitetural da latência Zero.
                             </div>
                             <div class="bg-black/30 p-3 rounded border border-white/5 border-t-2 border-t-blue-400">
                                 <strong class="text-blue-400 font-bold block mb-1 text-sm"><i class="fas fa-rocket mr-1"></i>O(Log N) - Logarítmico</strong>
