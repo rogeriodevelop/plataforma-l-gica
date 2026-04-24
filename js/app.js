@@ -2,6 +2,36 @@
 // LÓGICA DA APLICAÇÃO
 // ==========================================
 
+import { module1 } from './modules/module1.js';
+import { module2 } from './modules/module2.js';
+import { module3 } from './modules/module3.js';
+import { module4 } from './modules/module4.js?v=4';
+import { module5 } from './modules/module5.js';
+import { module6 } from './modules/module6.js';
+import { module7 } from './modules/module7.js';
+import { module8 } from './modules/module8.js';
+import { module9 } from './modules/module9.js';
+import { module10 } from './modules/module10.js';
+import { module11 } from './modules/module11.js';
+import { module12 } from './modules/module12.js';
+
+const courseData = {
+    modules: [
+        module1,
+        module2,
+        module3,
+        module4,
+        module5,
+        module6,
+        module7,
+        module8,
+        module9,
+        module10,
+        module11,
+        module12
+    ]
+};
+
 // State Management
 let completedLessons = new Set();
 let currentModuleId = null;
@@ -13,7 +43,7 @@ let seconds = 0;
 let achievements = new Set();
 
 // Initialize
-document.addEventListener('DOMContentLoaded', () => {
+const initApp = () => {
     renderModules();
     updateProgress();
 
@@ -41,7 +71,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize drag and drop globally
     initDragAndDrop();
-});
+};
+
+initApp();
 
 function renderModules() {
     const container = document.getElementById('modules-container');
@@ -872,42 +904,44 @@ function checkDecomposition() {
     }
 }
 
-function checkPattern() {
-    const p1 = document.getElementById('pattern-1');
-    const p2 = document.getElementById('pattern-2');
-    const feedback = document.getElementById('pattern-feedback');
-
-    if (p1 && p2 && p1.value === '32' && p2.value === '64') {
-        feedback.innerHTML = '<div class="text-green-400 text-lg"><i class="fas fa-trophy mr-2"></i>Correto! Padrão: potências de 2 (2^n)</div>';
-        feedback.classList.remove('hidden');
-        markAsComplete();
-    } else {
-        feedback.innerHTML = '<div class="text-red-400">Observe: cada número é o dobro do anterior (×2)</div>';
-        feedback.classList.remove('hidden');
-    }
-}
-
 function checkCodeCorrection() {
     const textarea = document.getElementById('code-correction');
-    const feedback = document.getElementById('code-feedback');
-    const code = textarea.value.toLowerCase();
+    const feedback = document.getElementById('code-feedback') || document.createElement('div');
+    if (!document.getElementById('code-feedback')) {
+        feedback.id = 'code-feedback';
+        textarea.parentNode.insertBefore(feedback, textarea.nextSibling);
+    }
+    const code = textarea.value;
 
-    const checks = [
-        code.includes('algoritmo'),
-        code.includes('inicio'),
-        code.includes('fimalgoritmo'),
-        code.includes('"olá, mundo!"') || code.includes('"ola, mundo!"') || code.includes("'ola, mundo!'"),
-        !code.includes('algoritmo "teste"') // Should be lowercase
-    ];
+    // Erro 1: usar print em vez de escreva (e preferencialmente com Hello World)
+    const fix1 = /print/i.test(code) && /hello\s*world/i.test(code);
+    // Erro 2: formatar decimais com ponto
+    const fix2 = /10\.5/.test(code);
+    // Erro 3: if minúsculo
+    const fix3 = /if\s+/i.test(code);
+    // Erro 4: print("Aprovado")
+    const fix4 = /aprovado/i.test(code) && !/escreva/i.test(code);
 
-    const correct = checks.filter(x => x).length;
+    const fixes = [fix1, fix2, fix3, fix4];
+    const correct = fixes.filter(x => x).length;
 
     feedback.classList.remove('hidden');
-    if (correct >= 4) {
-        feedback.innerHTML = '<div class="text-green-400"><i class="fas fa-check-circle mr-2"></i>Excelente! Código corrigido corretamente.</div>';
+    feedback.className = "mt-4 p-4 rounded-xl border";
+
+    if (correct === fixes.length) {
+        feedback.classList.add('bg-green-500/10', 'border-green-500/30', 'text-green-400');
+        feedback.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Parabéns! Você corrigiu os 4 erros do código Python de forma perfeita!';
         markAsComplete();
     } else {
-        feedback.innerHTML = `<div class="text-yellow-400"><i class="fas fa-exclamation-circle mr-2"></i>Você corrigiu ${correct} de 5 erros. Dicas: use minúsculas, feche aspas, use fimalgoritmo.</div>`;
+        feedback.classList.add('bg-yellow-500/10', 'border-yellow-500/30', 'text-yellow-400');
+        const dicas = [];
+        if (!fix1) dicas.push('Erro 1: use exatamente <code>print("Hello World")</code>');
+        if (!fix2) dicas.push('Erro 2: use ponto para decimais como <code>10.5</code>');
+        if (!fix3) dicas.push('Erro 3: use <code>if</code> em minúsculo e termine com dois-pontos <code>:</code>');
+        if (!fix4) dicas.push('Erro 4: a saída deve ser <code>print("Aprovado")</code>');
+        
+        feedback.innerHTML = `<div><i class="fas fa-exclamation-circle mr-2"></i>Você acertou ${correct} de 4 pontos.</div>
+                              <div class="mt-2 text-sm text-gray-300">Dicas:<ul class="list-disc ml-5 mt-1"><li>${dicas.join('</li><li>')}</li></ul></div>`;
     }
 }
 
@@ -919,7 +953,7 @@ function runFirstCode() {
         output.classList.remove('hidden');
         const code = textarea.value;
 
-        if (code.includes('escreva') && (code.includes('Olá') || code.includes('Ola'))) {
+        if (code.includes('print') && (code.includes('Olá') || code.includes('Ola'))) {
             output.innerHTML = `
                 <div class="text-green-400 mb-2"><i class="fas fa-check-circle mr-2"></i>Programa executado com sucesso!</div>
                 <div class="border-t border-white/10 pt-2 mt-2">
@@ -934,6 +968,21 @@ function runFirstCode() {
                 <div class="text-yellow-400 mb-2"><i class="fas fa-exclamation-triangle mr-2"></i>Verifique se incluiu "Olá, Mundo!" e seu nome</div>
             `;
         }
+    }
+}
+
+function checkPattern() {
+    const p1 = document.getElementById('pattern-1');
+    const p2 = document.getElementById('pattern-2');
+    const feedback = document.getElementById('pattern-feedback');
+
+    if (p1 && p2 && p1.value === '32' && p2.value === '64') {
+        feedback.innerHTML = '<div class="text-green-400 text-lg"><i class="fas fa-trophy mr-2"></i>Correto! Padrão: potências de 2 (2^n)</div>';
+        feedback.classList.remove('hidden');
+        markAsComplete();
+    } else {
+        feedback.innerHTML = '<div class="text-red-400">Observe: cada número é o dobro do anterior (×2)</div>';
+        feedback.classList.remove('hidden');
     }
 }
 
@@ -984,3 +1033,53 @@ function checkDeclIdade() {
 function showOperator(op) {
     showNotification(`Operador ${op} selecionado. Use a calculadora abaixo.`, 'info');
 }
+
+// Exposing functions to global scope (required due to type='module')
+window.renderModules = renderModules;
+window.openLesson = openLesson;
+window.previousLesson = previousLesson;
+window.nextLesson = nextLesson;
+window.showDashboard = showDashboard;
+window.startLessonTimer = startLessonTimer;
+window.markAsComplete = markAsComplete;
+window.updateProgress = updateProgress;
+window.unlockAchievement = unlockAchievement;
+window.showNotification = showNotification;
+window.toggleProfile = toggleProfile;
+window.triggerConfetti = triggerConfetti;
+window.toggleCheckbox = toggleCheckbox;
+window.checkExercise1 = checkExercise1;
+window.moveItem = moveItem;
+window.swapElements = swapElements;
+window.moveUp = moveUp;
+window.moveDown = moveDown;
+window.showMoveButtons = showMoveButtons;
+window.hideMoveButtons = hideMoveButtons;
+window.checkLab1 = checkLab1;
+window.allocateMemory = allocateMemory;
+window.allocateVariable = allocateVariable;
+window.clearMemory = clearMemory;
+window.checkBitsAnswer = checkBitsAnswer;
+window.checkKbAnswer = checkKbAnswer;
+window.checkName = checkName;
+window.showTypeDetails = showTypeDetails;
+window.allowDrop = allowDrop;
+window.drag = drag;
+window.drop = drop;
+window.initDragAndDrop = initDragAndDrop;
+window.checkClassification = checkClassification;
+window.addFlowPiece = addFlowPiece;
+window.clearFlowchart = clearFlowchart;
+window.checkFlowchart = checkFlowchart;
+window.calculate = calculate;
+window.checkExpression = checkExpression;
+window.checkDecomposition = checkDecomposition;
+window.checkPattern = checkPattern;
+window.checkCodeCorrection = checkCodeCorrection;
+window.runFirstCode = runFirstCode;
+window.saveFirstCode = saveFirstCode;
+window.testProject = testProject;
+window.submitProject = submitProject;
+window.checkDeclPi = checkDeclPi;
+window.checkDeclIdade = checkDeclIdade;
+window.showOperator = showOperator;

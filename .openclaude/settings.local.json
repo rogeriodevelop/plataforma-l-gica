@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(start http://localhost:8000)",
+      "Bash(for f:*)",
+      "Bash(do echo:*)",
+      "Read(//c/Users/Rogerio/Documents/apps/plataforma lógica/**)",
+      "Bash(done)"
+    ]
+  }
+}
